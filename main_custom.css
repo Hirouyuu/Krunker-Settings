@@ -1,0 +1,501 @@
+:root {
+    --ign: "Nukosma-";
+    --clan: "[まのさば]";
+    --ranked-bg-img: url("https://cdn.discordapp.com/attachments/1514266069399765022/1514266237193027654/rankedbgimg.png?ex=6a2abdd4&is=6a296c54&hm=9e32fb4d163caaa46df96c9154aa4dd572b0cd04c6aa91277bc40b56b3297fc5&");;
+    
+    /* missing 10,14 */
+    --class-img-0: url('./classes/icon_0.png');
+    --class-img-1: url('./classes/icon_1.png');
+    --class-img-2: url('./classes/icon_2.png');
+    --class-img-3: url('./classes/icon_3.png');
+    --class-img-4: url('./classes/icon_4.png');
+    --class-img-5: url('./classes/icon_5.png');
+    --class-img-6: url('./classes/icon_6.png');
+    --class-img-7: url('./classes/icon_7.png');
+    --class-img-8: url('./classes/icon_8.png');
+    --class-img-9: url('./classes/icon_9.png');
+    --class-img-11: url('./classes/icon_11.png');
+    --class-img-12: url('./classes/icon_12.png');
+    --class-img-13: url('./classes/icon_13.png');
+    --class-img-15: url('./classes/icon_15.png');
+}
+
+@font-face {
+    font-family: 'GameFont';
+    src: url('./fonts/font2.ttf');
+}
+
+.onMenu{
+    font-family: GameFont;    
+}
+
+/* メニュー左上 */
+#menuAccountUsername {
+    font-size: 0 !important;
+}
+#menuAccountUsername::before {
+    content: var(--ign) " " var(--clan);
+    font-size: 16px;
+}
+
+/* タイトル左上？ */
+.ph-name.svelte-da3zva {
+    font-size: 0 !important;    
+}
+.ph-name.svelte-da3zva::before {
+    content: var(--ign);
+    font-size: 16px;    
+}
+
+/* 試合終了後のリーダーボード(自分の行) */
+.endTableN[style*="#fff"],
+tr:has(.shareBut) .endTableN {
+    font-size: 0 !important;
+}
+.endTableN[style*="#fff"]::before,
+tr:has(.shareBut) .endTableN::before {
+    content: var(--ign) " " var(--clan);
+    font-size: 18px;
+    vertical-align: middle;
+}
+/* 死んだとき*/
+.death-row-user-text[style="justify-content: start;"] {
+  font-size: 0px;
+}
+.death-row-user-text[style="justify-content: start;"]::before {
+  content: var(--ign);
+  font-size: 20px;
+}
+
+
+.leaderNameM {
+    font-size: 0px;
+}
+.leaderNameM::before {
+    content: var(--ign) " " var(--clan);
+    font-size:16px;
+}
+.newLeaderNameM {
+  font-size: 0px;
+}
+.newLeaderNameM::before {
+  content: var(--ign) " " var(--clan);
+  font-size: 16px;
+  font-family: GameFont;
+}
+#genericPop.rankedMenuModal {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)),
+    var(--ranked-bg-img) center/cover no-repeat !important;
+  border: 1px solid rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55) !important;
+}
+#genericPop.rankedMenuModal .container,
+#genericPop.rankedMenuModal .menu-container,
+#genericPop.rankedMenuModal .content,
+#genericPop.rankedMenuModal .tab-content,
+#genericPop.rankedMenuModal .home-container {
+  background: transparent !important;
+}
+
+#genericPop.rankedMenuModal .matchmaking-info .status-text {
+  font-size: 0 !important;
+  color: transparent !important;
+}
+
+#genericPop.rankedMenuModal .matchmaking-info .status-icon {
+  font-size: 0 !important;
+  width: 60px;
+  height: 60px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 60px;
+}
+
+#instructions::before{
+  content: "Click to Play!!";
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 36px;
+  animation: grow 0.8s infinite alternate;
+}
+
+#instructions{
+  font-size: 0px;
+  animation: none;
+}
+
+.kc-line.svelte-1muulu1{
+  background: rgba(0,0,0,0) !important;
+  border: none !important;
+}
+
+.kc-dot.svelte-1muulu1,
+.kc-label.svelte-1muulu1,
+.kc-entry,
+.kc-label.kc-label--players.svelte-1muulu1{
+  font-size: 0px !important;
+}
+
+.kc-join.svelte-1muulu1{
+  border: none !important;
+  background-color: rgba(0,0,0,0) !important;
+  font-size: 0px !important;
+}
+
+#ammoHolder {
+    position: fixed;
+	background-color: transparent;
+	transform: unset;
+	width: 50px;
+	height: 4px;
+	top: calc(50% + 35px);
+	left: calc(50% - 25px);
+	padding: 0;
+	padding-top: 0;
+	padding-left: 0;
+	border-radius: 0;
+}
+
+#ammoVal {
+	display: inline-flex; /* Keeps ammo number and "Ammo" side by side */
+	align-items: center;
+	text-shadow: 7px 7px 3px rgba(0, 0, 0, 1);
+	position: fixed;
+	font-size: 75px;
+	left: calc(50% + 120px);
+	right: 20%;
+	bottom: 500px;
+	color: white;
+	font-family: GameFont;
+	letter-spacing: 2px;
+}
+#ammoVal::after {
+	content: " Ammo"; /* Add the text "Ammo" after the number */
+	font-size: 25px; /* Smaller font size for "Ammo" */
+	color: white;
+	margin-left: 10px; /* Space between ammo number and "Ammo" */
+	position: relative; /* Allows for positioning adjustments */
+	top: 30px; /* Adjust this value to lower "Ammo" slightly */
+}
+#ammoMax,
+#ammoIcon {
+    display: none
+}
+
+#reloadMsg {
+	bottom: calc(50% + 30px);
+	background-color: transparent !important;
+	border: none;
+	color: red;
+	font-size: 0;
+}
+
+#reloadMsg::before {
+	content: 'Reload';
+	position: center;
+	align-items: center;
+	font-size: 26px;
+}
+
+#endTimer {
+    color: rgb(120, 16, 206);
+    text-shadow: black;
+    font-style: normal;
+}
+
+#mainLogo {
+	margin-top: 40px;
+	margin-bottom: -40px;
+	height: 400px;
+}
+
+.classCard {
+    text-shadow: none;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    width: 246px;
+    height: 228px;
+    line-height: 28px;
+    font-size: 0;
+    transition-duration: 0.25s;
+}
+.classCard:hover {
+    font-size: 28px;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+.classCard:hover img {
+    object-fit: cover; 
+    transform: scale(1);
+    transform: translateZ(0);
+    opacity: 1;
+    will-change: transform;
+}
+.className {
+    left: 0px;
+    top: 0px;
+}
+.classImgC {
+	width: 200px;
+    height: 200px;
+}
+.classImgH {
+    float : none;
+}
+.classLvl {
+    font-size: 20px;
+}
+.classHP {
+    display:none !important;
+}
+
+
+/*クラスイメージ
+変えたいときは連絡pls
+.classCard[onclick*="selectClass(0)"] .classImgC {
+    content: --class-img-0;
+}
+.classCard[onclick*="selectClass(1)"] .classImgC {
+    content: --class-img-1;
+}
+.classCard[onclick*="selectClass(2)"] .classImgC {
+    content: --class-img-2;
+}
+.classCard[onclick*="selectClass(3)"] .classImgC {
+    content: --class-img-3;
+}
+.classCard[onclick*="selectClass(4)"] .classImgC {
+    content: --class-img-4;
+}
+.classCard[onclick*="selectClass(5)"] .classImgC {
+    content: --class-img-5;
+}
+.classCard[onclick*="selectClass(6)"] .classImgC {
+    content: --class-img-6;
+}
+.classCard[onclick*="selectClass(7)"] .classImgC {
+    content: --class-img-7;
+}
+.classCard[onclick*="selectClass(8)"] .classImgC {
+    content: --class-img-8;
+}
+.classCard[onclick*="selectClass(9)"] .classImgC {
+    content: --class-img-9;
+}
+.classCard[onclick*="selectClass(11)"] .classImgC {
+    content: --class-img-11;
+}
+.classCard[onclick*="selectClass(12)"] .classImgC {
+    content: --class-img-12;
+}
+.classCard[onclick*="selectClass(13)"] .classImgC {
+    content: --class-img-13;
+}
+.classCard[onclick*="selectClass(15)"] .classImgC {
+    content: --class-img-15;
+}
+/*
+.selectorIcon.pixelated {
+    content: CSSIMAGE:class;
+}
+.selectorIcon.crisp-edges {
+    content: CSSIMAGE:loadout;
+}
+#bottomLeftClassImg {
+    content: CSSIMG:icon_2;
+}
+.ph-acatar.svelta-zoii2u {
+    content: CSSIMG:icon_2;
+}
+*/
+
+.greyInner,
+.greyInlineInner,
+.greyInlineInnerMid,
+.weapStreakInner {
+    background: transparent
+}
+
+
+
+
+
+
+
+/*-------*/
+
+
+/* Krunker: クラス画像を囲む円形HPバー */
+
+:root {
+  --ring-size: 140px;    /* 全体の大きさ */
+  --ring-radius: 46px;   /* 中心からHPバーの中央まで */
+  --seg-h: 11px;         /* バーの太さ */
+  --seg-n: 40;           /* 1区画の角度(度・数字のみ)。180÷HP100の区画数(6) */
+  --seg-start: 270deg;     /* 開始位置。0deg=真上(12時)、時計回り */
+  --icon-size: 80px;
+  /* 区画の長さ・形は --seg-n と --ring-radius, --seg-h から自動で決まる */
+}
+
+/* 土台 */
+#bottomLeftPlayer {
+  display: block !important;
+  position: relative !important;
+  width: var(--ring-size) !important;
+  height: var(--ring-size) !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+#bottomLeftPlayerLeft,
+#bottomLeftPlayerMid,
+#bottomLeftPlayerRight {
+  position: static !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+#bottomLeftTeamHolder,
+#bottomLeftChallIcon { display: none !important; }
+
+/* 中央のクラス画像 */
+#bottomLeftClassImg {
+  position: absolute !important;
+  left: calc((var(--ring-size) - var(--icon-size)) / 2);
+  top: calc((var(--ring-size) - var(--icon-size)) / 2);
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  object-fit: cover;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .55);
+}
+
+/* HPバー本体 */
+#bottomLeftHealthBar {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: var(--ring-size) !important;
+  height: var(--ring-size) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  pointer-events: none;
+}
+
+/* 各区画を円周上に並べて円弧にする */
+.nHealthBarSeg {
+  --i: 0;
+  --r-out: calc(var(--ring-radius) + var(--seg-h) / 2);
+  --r-in: calc(var(--ring-radius) - var(--seg-h) / 2);
+  /* 角度から形を自動計算(tan, cos は近似式) */
+  --half: calc(var(--seg-n) * 0.0087266);
+  --h2: calc(var(--half) * var(--half));
+  --tan: calc(var(--half) * (1 + var(--h2) / 3 + 2 * var(--h2) * var(--h2) / 15));
+  --cos: calc(1 - var(--h2) / 2 + var(--h2) * var(--h2) / 24);
+  --seg-w: calc(2 * var(--r-out) * var(--tan));
+  --seg-box: calc(var(--r-out) - var(--r-in) * var(--cos));
+  --seg-cut: calc(var(--tan) * var(--seg-box) - .2px);
+
+  position: absolute !important;
+  left: calc((var(--ring-size) - var(--seg-w)) / 2) !important;
+  top: calc(var(--ring-size) / 2 - var(--r-out)) !important;
+  width: var(--seg-w) !important;
+  height: var(--seg-box) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, .55) !important;  /* 減ったHP部分 */
+  border-radius: 0 !important;
+  transform-origin: 50% var(--r-out);
+  transform: rotate(calc(var(--seg-start) + (var(--i) + .5) * var(--seg-n) * 1deg)) !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--seg-cut)) 100%, var(--seg-cut) 100%) !important;
+  -webkit-mask-image: radial-gradient(circle at 50% var(--r-out),
+    transparent calc(var(--r-in) - .5px), #000 calc(var(--r-in) + .5px),
+    #000 calc(var(--r-out) - .7px), transparent var(--r-out));
+}
+.nHpBSeg {
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  /* KH風の緑にしたい場合は次の行を有効化 */
+  /* background-color: #4ee04a !important; */
+}
+
+.nHealthBarSeg:nth-child(2) { --i: 1; }
+.nHealthBarSeg:nth-child(3) { --i: 2; }
+.nHealthBarSeg:nth-child(4) { --i: 3; }
+.nHealthBarSeg:nth-child(5) { --i: 4; }
+.nHealthBarSeg:nth-child(6) { --i: 5; }
+.nHealthBarSeg:nth-child(7) { --i: 6; }
+.nHealthBarSeg:nth-child(8) { --i: 7; }
+.nHealthBarSeg:nth-child(9) { --i: 8; }
+.nHealthBarSeg:nth-child(10) { --i: 9; }
+.nHealthBarSeg:nth-child(11) { --i: 10; }
+.nHealthBarSeg:nth-child(12) { --i: 11; }
+.nHealthBarSeg:nth-child(13) { --i: 12; }
+.nHealthBarSeg:nth-child(14) { --i: 13; }
+.nHealthBarSeg:nth-child(15) { --i: 14; }
+.nHealthBarSeg:nth-child(16) { --i: 15; }
+.nHealthBarSeg:nth-child(17) { --i: 16; }
+.nHealthBarSeg:nth-child(18) { --i: 17; }
+.nHealthBarSeg:nth-child(19) { --i: 18; }
+.nHealthBarSeg:nth-child(20) { --i: 19; }
+
+/* 区画が多いクラス(13区画以上)は1周に収まるよう自動で角度を狭める */
+#bottomLeftHealthBar:has(.nHealthBarSeg:nth-child(13)) {
+  --seg-n: 18;
+}
+
+/* HPの数値:画像の下側に重ねる */
+#bottomLeftHealth {
+  position: absolute !important;
+  left: 0;
+  width: var(--ring-size);
+  bottom: 26px;
+  margin: 0 !important;
+  text-align: center;
+  font-size: 20px !important;
+  color: #fff;
+  text-shadow: 0 0 4px #000, 0 2px 2px #000;
+  z-index: 2;
+}
+
+/* 円形の半透明背景 */
+:root {
+  --bg-pad: 5px;                  /* HPバーより外側に出る幅 */
+  --bg-color: rgba(0, 0, 0, .5);  /* 最後の数字が濃さ(0〜1) */
+}
+#bottomLeftPlayer {
+  z-index: 0;
+}
+#bottomLeftPlayer::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(2 * (var(--ring-radius) + var(--seg-h) / 2 + var(--bg-pad)));
+  height: calc(2 * (var(--ring-radius) + var(--seg-h) / 2 + var(--bg-pad)));
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--bg-color);
+  z-index: -1;                    /* 画像とHPバーの後ろ */
+  pointer-events: none;
+}
+
+/* 照準の左下に配置 */
+#bottomLeftHolder {
+  position: fixed !important;
+  right: auto !important;
+  left: calc(40.9% - 70px) !important;   /* %を大きくすると右へ */
+  bottom: calc(44.4% - 96px) !important;   /* 大きくすると上へ */
+}
